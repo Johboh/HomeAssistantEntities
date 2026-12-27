@@ -15,6 +15,7 @@
 #include <entities/HaEntityActuator.h>
 #include <entities/HaEntityAlarmControlPanel.h>
 #include <entities/HaEntityAtmosphericPressure.h>
+#include <entities/HaEntityBattery.h>
 #include <entities/HaEntityBoolean.h>
 #include <entities/HaEntityBrightness.h>
 #include <entities/HaEntityButton.h>
@@ -106,6 +107,8 @@ HaEntityActuator _ha_entity_actuator(ha_bridge, "actuator outlet", "desk",
                                      });
 HaEntityAtmosphericPressure _ha_entity_atm(ha_bridge, "pressure", std::nullopt,
                                            HaEntityAtmosphericPressure::Configuration{.force_update = false});
+HaEntityBattery _ha_entity_battery(ha_bridge, "battery", std::nullopt,
+                                   {.with_attributes = true, .force_update = false});
 HaEntityBoolean _ha_entity_bool(ha_bridge, "bool", std::nullopt, {.with_attributes = true, .force_update = false});
 HaEntityBrightness _ha_entity_bright(ha_bridge, "brightness", std::nullopt, {.force_update = false});
 HaEntityButton _ha_entity_button(ha_bridge, "button", "", {.device_class = homeassistantentities::Button::Identify{}});
@@ -205,6 +208,7 @@ void haStateTask(void *pvParameters) {
   while (1) {
     _ha_entity_actuator.publish("ON", {{"load_w", 42}});
     _ha_entity_atm.publish(1001.5);
+    _ha_entity_battery.publish(87.0, {{"battery_type", "CR2032"}});
     _ha_entity_bool.publish(true);
     _ha_entity_bool.publishAttributes({{"attr1", "value1"}, {"attr2", "value2"}});
     _ha_entity_bright.publish(55.0);
@@ -287,6 +291,7 @@ void app_main();
 void publishAllConfigurations() {
   _ha_entity_actuator.publishConfiguration();
   _ha_entity_atm.publishConfiguration();
+  _ha_entity_battery.publishConfiguration();
   _ha_entity_bool.publishConfiguration();
   _ha_entity_bright.publishConfiguration();
   _ha_entity_button.publishConfiguration();
