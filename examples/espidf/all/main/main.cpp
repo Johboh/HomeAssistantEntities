@@ -44,6 +44,8 @@
 #include <entities/HaEntityLawnMower.h>
 #include <entities/HaEntityLight.h>
 #include <entities/HaEntityLock.h>
+#include <entities/HaEntityMoisture.h>
+#include <entities/HaEntityMoistureDetected.h>
 #include <entities/HaEntityMotion.h>
 #include <entities/HaEntityNotify.h>
 #include <entities/HaEntityNumber.h>
@@ -147,6 +149,8 @@ HaEntityLight _ha_entity_light(ha_bridge, "light", "roof",
                                 .effects = {"colorloop"},
                                 .retain = false});
 HaEntityLock _ha_entity_lock(ha_bridge, "lock", std::nullopt, {.with_open = true});
+HaEntityMoisture _ha_entity_moisture(ha_bridge, "moisture");
+HaEntityMoistureDetected _ha_entity_moisture_detected(ha_bridge, "moisture detected");
 HaEntityMotion _ha_entity_motion(ha_bridge, "motion");
 HaEntityNumber _ha_entity_number(
     ha_bridge, "number", "danceability",
@@ -241,6 +245,8 @@ void haStateTask(void *pvParameters) {
     _ha_entity_light.publishEffect("colorloop");
     _ha_entity_light.publishRgb(255, 255, 255);
     _ha_entity_lock.publish(true);
+    _ha_entity_moisture.publish(41.5);
+    _ha_entity_moisture_detected.publish(true);
     _ha_entity_motion.publish(true);
     _ha_entity_number.publish(55.0f);
     _ha_entity_particulate_matter.publish(55.0);
@@ -316,6 +322,8 @@ void publishAllConfigurations() {
   _ha_entity_json.publishConfiguration();
   _ha_entity_light.publishConfiguration();
   _ha_entity_lock.publishConfiguration();
+  _ha_entity_moisture.publishConfiguration();
+  _ha_entity_moisture_detected.publishConfiguration();
   _ha_entity_motion.publishConfiguration();
   _ha_entity_number.publishConfiguration();
   _ha_entity_particulate_matter.publishConfiguration();

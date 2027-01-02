@@ -29,6 +29,8 @@ Home Assistant has a well-defined way of defining sensors and actuators using MQ
 - [Humidity](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityHumidity.h) (%)
 - [Illuminance](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityIlluminance.h) (lx)
 - [Json](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityJson.h) (raw JSON sensor)
+- [Moisture](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityMoisture.h) (%)
+- [Moisture Detected](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityMoistureDetected.h) (wet/dry binary sensor)
 - [Motion](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityMotion.h) (detected/clear binary sensor)
 - [Particulate Matter](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityParticulateMatter.h) (PM1, PM2.5, PM4, PM10 in µg/m³)
 - [Power](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityPower.h) (mW, W, kW, MW, GW, TW)
