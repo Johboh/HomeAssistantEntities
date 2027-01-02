@@ -5,7 +5,7 @@
 #define __HA_ENTITY_DOOR_H__
 
 #include "HaDeviceClasses.h"
-#include "HaEntitySensor.h"
+#include "HaEntityBinarySensor.h"
 #include <HaBridge.h>
 #include <HaEntity.h>
 #include <cstdint>
@@ -84,44 +84,43 @@ public:
    */
   HaEntityDoor(HaBridge &ha_bridge, std::string name, std::optional<std::string> child_object_id = std::nullopt,
                Configuration configuration = _default)
-      : _ha_entity_sensor(ha_bridge, name, child_object_id,
-                          HaEntitySensor::Configuration{
-                              .device_class = homeassistantentities::BinarySensor::Door{},
-                              .state_class = std::nullopt,
-                              .icon = configuration.icon,
-                              .force_update = configuration.force_update,
-                              .entity_category = configuration.entity_category,
-                              .expire_after = configuration.expire_after,
-                              .off_delay = configuration.off_delay,
-                              .enabled_by_default = configuration.enabled_by_default,
-                          }) {}
+      : _ha_entity_binary_sensor(ha_bridge, name, child_object_id,
+                                 HaEntityBinarySensor::Configuration{
+                                     .device_class = homeassistantentities::BinarySensor::Door{},
+                                     .icon = configuration.icon,
+                                     .force_update = configuration.force_update,
+                                     .entity_category = configuration.entity_category,
+                                     .expire_after = configuration.expire_after,
+                                     .off_delay = configuration.off_delay,
+                                     .enabled_by_default = configuration.enabled_by_default,
+                                 }) {}
 
 public:
-  void publishConfiguration() override { _ha_entity_sensor.publishConfiguration(); }
-  void unpublishConfiguration() override { _ha_entity_sensor.unpublishConfiguration(); }
-  void republishState() override { _ha_entity_sensor.republishState(); }
+  void publishConfiguration() override { _ha_entity_binary_sensor.publishConfiguration(); }
+  void unpublishConfiguration() override { _ha_entity_binary_sensor.unpublishConfiguration(); }
+  void republishState() override { _ha_entity_binary_sensor.republishState(); }
 
   /**
    * @brief Publish the door state regardless of whether the value has changed. Also see `update()`.
    *
    * @param open `true` if the door is open (`"ON"`), `false` if closed (`"OFF"`).
    */
-  void publish(bool open) { _ha_entity_sensor.publish(open ? "ON" : "OFF"); }
+  void publish(bool open) { _ha_entity_binary_sensor.publish(open); }
 
   /**
    * @brief Publish the door state only if the value has changed. Also see `publish()`.
    *
    * @param open `true` if the door is open (`"ON"`), `false` if closed (`"OFF"`).
    */
-  void update(bool open) { _ha_entity_sensor.update(open ? "ON" : "OFF"); }
+  void update(bool open) { _ha_entity_binary_sensor.update(open); }
 
 protected:
   bool buildComponentConfiguration(ComponentConfig &out) override {
-    return buildChildComponentConfiguration(_ha_entity_sensor, out);
+    return buildChildComponentConfiguration(_ha_entity_binary_sensor, out);
   }
 
 private:
-  HaEntitySensor _ha_entity_sensor;
+  HaEntityBinarySensor _ha_entity_binary_sensor;
 };
 
 #endif // __HA_ENTITY_DOOR_H__

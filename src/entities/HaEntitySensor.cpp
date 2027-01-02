@@ -9,26 +9,22 @@
 
 using namespace homeassistantentities;
 
+namespace {
+const char COMPONENT[] = "sensor";
+} // namespace
+
 HaEntitySensor::HaEntitySensor(HaBridge &ha_bridge, std::string name, std::optional<std::string> child_object_id,
                                const Configuration &configuration)
     : _name(trim(name)), _ha_bridge(ha_bridge), _object_id(configuration.device_class.objectId()),
       _icon(configuration.icon), _expire_after(configuration.expire_after),
+      _suggested_display_precision(configuration.suggested_display_precision),
       _enabled_by_default(configuration.enabled_by_default), _options(configuration.options),
       _with_attributes(configuration.with_attributes), _force_update(configuration.force_update) {
-  _component = configuration.device_class.sensorType() == DeviceClass::SensorType::Sensor ? "sensor" : "binary_sensor";
-
-  if (_component == "sensor" && configuration.suggested_display_precision) {
-    _suggested_display_precision = configuration.suggested_display_precision;
-  }
-
   if (configuration.entity_category) {
     auto ec = trim(*configuration.entity_category);
     if (!ec.empty()) {
       _entity_category = ec;
     }
-  }
-  if (_component == "binary_sensor" && configuration.off_delay) {
-    _off_delay = configuration.off_delay;
   }
 
   if (child_object_id) {
@@ -46,9 +42,8 @@ HaEntitySensor::HaEntitySensor(HaBridge &ha_bridge, std::string name, std::optio
     }
   }
 
-  bool forbids_unit =
-      (_component != "sensor" || _device_class == "date" || _device_class == "enum" || _device_class == "timestamp" ||
-       _device_class == "uptime" || _device_class == "aqi" || _device_class == "ph");
+  bool forbids_unit = (_device_class == "date" || _device_class == "enum" || _device_class == "timestamp" ||
+                       _device_class == "uptime" || _device_class == "aqi" || _device_class == "ph");
   if (!forbids_unit) {
     if (configuration.unit_of_measurement) {
       _unit_of_measurement = configuration.device_class.unitOfMeasurement(*configuration.unit_of_measurement);
@@ -60,9 +55,9 @@ HaEntitySensor::HaEntitySensor(HaBridge &ha_bridge, std::string name, std::optio
     }
   }
 
-  // Only "sensor" supports state_class in Home Assistant, and each device_class restricts allowed state_classes.
+  // Each device_class restricts allowed state_classes.
   auto default_sc = configuration.device_class.defaultStateClass();
-  if (_component == "sensor" && configuration.state_class && default_sc) {
+  if (configuration.state_class && default_sc) {
     auto sc = trim(*configuration.state_class);
     if (!sc.empty()) {
       if (_device_class == "monetary") {
@@ -83,7 +78,7 @@ bool HaEntitySensor::buildComponentConfiguration(ComponentConfig &out) {
     return false;
   }
 
-  out.component = _component;
+  out.component = COMPONENT;
   out.object_id = _object_id;
   out.child_object_id = _child_object_id;
   out.bridge = &_ha_bridge;
@@ -110,10 +105,7 @@ bool HaEntitySensor::buildComponentConfiguration(ComponentConfig &out) {
   if (_expire_after) {
     doc["expire_after"] = *_expire_after;
   }
-  if (_component == "binary_sensor" && _off_delay) {
-    doc["off_delay"] = *_off_delay;
-  }
-  if (_component == "sensor" && _suggested_display_precision) {
+  if (_suggested_display_precision) {
     doc["suggested_display_precision"] = *_suggested_display_precision;
   }
   if (_enabled_by_default) {
@@ -125,18 +117,18 @@ bool HaEntitySensor::buildComponentConfiguration(ComponentConfig &out) {
     doc["unit_of_measurement"] = *_unit_of_measurement;
   }
 
-  if (_component == "sensor" && !_options.empty()) {
+  if (!_options.empty()) {
     JsonArrayType options_array = createJsonArray(doc, "options");
     for (const std::string &option : _options) {
       addToJsonArray(options_array, option);
     }
   }
 
-  doc["state_topic"] = _ha_bridge.getTopic(HaBridge::TopicType::State, _component, _object_id, _child_object_id);
+  doc["state_topic"] = _ha_bridge.getTopic(HaBridge::TopicType::State, COMPONENT, _object_id, _child_object_id);
 
   if (_with_attributes) {
     doc["json_attributes_topic"] =
-        _ha_bridge.getTopic(HaBridge::TopicType::Attributes, _component, _object_id, _child_object_id);
+        _ha_bridge.getTopic(HaBridge::TopicType::Attributes, COMPONENT, _object_id, _child_object_id);
   }
 
   return true;
@@ -150,7 +142,7 @@ void HaEntitySensor::publishConfiguration() {
 }
 
 void HaEntitySensor::unpublishConfiguration() {
-  _ha_bridge.unpublishConfiguration(_component, _object_id, _child_object_id);
+  _ha_bridge.unpublishConfiguration(COMPONENT, _object_id, _child_object_id);
 }
 
 void HaEntitySensor::republishState() {
@@ -174,7 +166,7 @@ void HaEntitySensor::publish(const std::string &value, const Attributes::Map &at
       std::find(_options.begin(), _options.end(), value) == _options.end()) {
     return;
   }
-  _ha_bridge.publishMessage(_ha_bridge.getTopic(HaBridge::TopicType::State, _component, _object_id, _child_object_id),
+  _ha_bridge.publishMessage(_ha_bridge.getTopic(HaBridge::TopicType::State, COMPONENT, _object_id, _child_object_id),
                             value);
   _value = value;
 
@@ -193,7 +185,7 @@ void HaEntitySensor::publishAttributes(const Attributes::Map &attributes) {
     _attributes = attributes;
     auto message = toJsonString(doc);
     _ha_bridge.publishMessage(
-        _ha_bridge.getTopic(HaBridge::TopicType::Attributes, _component, _object_id, _child_object_id), message);
+        _ha_bridge.getTopic(HaBridge::TopicType::Attributes, COMPONENT, _object_id, _child_object_id), message);
   }
 }
 

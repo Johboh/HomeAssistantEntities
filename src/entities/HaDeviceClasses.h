@@ -56,6 +56,14 @@ public:
 };
 
 /**
+ * @brief Base class for sensor device classes (`Sensor::*`), which have a numeric or string value.
+ */
+class SensorDeviceClass : public DeviceClass {
+public:
+  SensorType sensorType() const override { return SensorType::Sensor; }
+};
+
+/**
  * @brief Base class for binary sensor device classes (`BinarySensor::*`), which are on/off and have no unit.
  */
 class BinarySensorDeviceClass : public DeviceClass {
@@ -72,11 +80,9 @@ namespace Sensor {
 /**
  * @brief Apparent power in mVA, VA, kVA.
  */
-class ApparentPower : public DeviceClass {
+class ApparentPower : public SensorDeviceClass {
 public:
   enum Unit : UnitType { mVA = 1, VA, kVA };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -100,10 +106,8 @@ private:
 /**
  * @brief Air Quality Index (unitless).
  */
-class Aqi : public DeviceClass {
+class Aqi : public SensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::Sensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
   std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
@@ -115,11 +119,9 @@ private:
 /**
  * @brief Area in m², cm², etc.
  */
-class Area : public DeviceClass {
+class Area : public SensorDeviceClass {
 public:
   enum Unit : UnitType { m2 = 1, cm2, km2, mm2, in2, ft2, yd2, mi2, ac, ha };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -159,11 +161,9 @@ private:
 /**
  * @brief Atmospheric pressure in cbar, bar, etc.
  */
-class AtmosphericPressure : public DeviceClass {
+class AtmosphericPressure : public SensorDeviceClass {
 public:
   enum Unit : UnitType { cbar = 1, bar, hPa, mmHg, inHg, kPa, mbar, Pa, psi, mPa, inH2O, atm };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -205,11 +205,9 @@ private:
 /**
  * @brief Battery percentage in %.
  */
-class Battery : public DeviceClass {
+class Battery : public SensorDeviceClass {
 public:
   enum Unit : UnitType { Percent = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -229,11 +227,9 @@ private:
 /**
  * @brief Blood glucose concentration in mg/dL, mmol/L.
  */
-class BloodGlucoseConcentration : public DeviceClass {
+class BloodGlucoseConcentration : public SensorDeviceClass {
 public:
   enum Unit : UnitType { mg_dL = 1, mmol_L };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -255,11 +251,9 @@ private:
 /**
  * @brief Carbon Dioxide in ppm.
  */
-class CarbonDioxide : public DeviceClass {
+class CarbonDioxide : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ppm = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -277,11 +271,9 @@ private:
 };
 
 // CarbonMonoxide
-class CarbonMonoxide : public DeviceClass {
+class CarbonMonoxide : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ppm = 1, ppb, mg_m3, ug_m3 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -305,11 +297,9 @@ private:
 };
 
 // Conductivity
-class Conductivity : public DeviceClass {
+class Conductivity : public SensorDeviceClass {
 public:
   enum Unit : UnitType { S_cm = 1, mS_cm, uS_cm };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -331,11 +321,9 @@ private:
 };
 
 // Current
-class Current : public DeviceClass {
+class Current : public SensorDeviceClass {
 public:
   enum Unit : UnitType { A = 1, mA, uA };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -357,11 +345,9 @@ private:
 };
 
 // DataRate
-class DataRate : public DeviceClass {
+class DataRate : public SensorDeviceClass {
 public:
   enum Unit : UnitType { bits = 1, kbits, Mbits, Gbits, Bps, kBps, MBps, GBps, KiBps, MiBps, GiBps };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -399,7 +385,7 @@ private:
 };
 
 // DataSize
-class DataSize : public DeviceClass {
+class DataSize : public SensorDeviceClass {
 public:
   enum Unit : UnitType {
     bits = 1,
@@ -424,8 +410,6 @@ public:
     ZiB,
     YiB
   };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -483,10 +467,8 @@ private:
 };
 
 // Date
-class Date : public DeviceClass {
+class Date : public SensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::Sensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
   std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
@@ -498,11 +480,9 @@ private:
 };
 
 // Distance
-class Distance : public DeviceClass {
+class Distance : public SensorDeviceClass {
 public:
   enum Unit : UnitType { km = 1, m, cm, mm, mi, nmi, yd, in, ft };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -536,11 +516,9 @@ private:
 };
 
 // Duration
-class Duration : public DeviceClass {
+class Duration : public SensorDeviceClass {
 public:
   enum Unit : UnitType { d = 1, h, min, s, ms, us };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -568,11 +546,9 @@ private:
 };
 
 // Energy
-class Energy : public DeviceClass {
+class Energy : public SensorDeviceClass {
 public:
   enum Unit : UnitType { J = 1, kJ, MJ, GJ, mWh, Wh, kWh, MWh, GWh, TWh, cal, kcal, Mcal, Gcal, thm };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -620,11 +596,9 @@ private:
 };
 
 // EnergyDistance
-class EnergyDistance : public DeviceClass {
+class EnergyDistance : public SensorDeviceClass {
 public:
   enum Unit : UnitType { kWh_100km = 1, Wh_km, mi_kWh, km_kWh };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -648,11 +622,9 @@ private:
 };
 
 // EnergyStorage
-class EnergyStorage : public DeviceClass {
+class EnergyStorage : public SensorDeviceClass {
 public:
   enum Unit : UnitType { J = 1, kJ, MJ, GJ, mWh, Wh, kWh, MWh, GWh, TWh, cal, kcal, Mcal, Gcal, thm };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -698,10 +670,8 @@ private:
 };
 
 // Enum
-class Enum : public DeviceClass {
+class Enum : public SensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::Sensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
   std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
@@ -713,11 +683,9 @@ private:
 };
 
 // Frequency
-class Frequency : public DeviceClass {
+class Frequency : public SensorDeviceClass {
 public:
   enum Unit : UnitType { Hz = 1, kHz, MHz, GHz, mHz };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -743,11 +711,9 @@ private:
 };
 
 // Gas
-class Gas : public DeviceClass {
+class Gas : public SensorDeviceClass {
 public:
   enum Unit : UnitType { m3 = 1, ft3, CCF, L, MCF };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -775,11 +741,9 @@ private:
 };
 
 // Humidity
-class Humidity : public DeviceClass {
+class Humidity : public SensorDeviceClass {
 public:
   enum Unit : UnitType { Percent = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -797,11 +761,9 @@ private:
 };
 
 // AbsoluteHumidity
-class AbsoluteHumidity : public DeviceClass {
+class AbsoluteHumidity : public SensorDeviceClass {
 public:
   enum Unit : UnitType { gm3 = 1, mgm3 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -821,11 +783,9 @@ private:
 };
 
 // Illuminance
-class Illuminance : public DeviceClass {
+class Illuminance : public SensorDeviceClass {
 public:
   enum Unit : UnitType { lx = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -843,11 +803,9 @@ private:
 };
 
 // Irradiance
-class Irradiance : public DeviceClass {
+class Irradiance : public SensorDeviceClass {
 public:
   enum Unit : UnitType { W_m2 = 1, BTU_ft2_h };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -867,11 +825,9 @@ private:
 };
 
 // Moisture
-class Moisture : public DeviceClass {
+class Moisture : public SensorDeviceClass {
 public:
   enum Unit : UnitType { Percent = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -889,10 +845,8 @@ private:
 };
 
 // Monetary
-class Monetary : public DeviceClass {
+class Monetary : public SensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::Sensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
   std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
@@ -904,11 +858,9 @@ private:
 };
 
 // NitrogenDioxide
-class NitrogenDioxide : public DeviceClass {
+class NitrogenDioxide : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ug_m3 = 1, ppb, ppm };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -930,11 +882,9 @@ private:
 };
 
 // NitrogenMonoxide
-class NitrogenMonoxide : public DeviceClass {
+class NitrogenMonoxide : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ug_m3 = 1, ppb };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -954,11 +904,9 @@ private:
 };
 
 // NitrousOxide
-class NitrousOxide : public DeviceClass {
+class NitrousOxide : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ug_m3 = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -976,11 +924,9 @@ private:
 };
 
 // Ozone
-class Ozone : public DeviceClass {
+class Ozone : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ug_m3 = 1, ppb, ppm };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1002,10 +948,8 @@ private:
 };
 
 // Ph
-class Ph : public DeviceClass {
+class Ph : public SensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::Sensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
   std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
@@ -1015,11 +959,9 @@ private:
 };
 
 // Pm1
-class Pm1 : public DeviceClass {
+class Pm1 : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ug_m3 = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1037,11 +979,9 @@ private:
 };
 
 // Pm25
-class Pm25 : public DeviceClass {
+class Pm25 : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ug_m3 = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1059,11 +999,9 @@ private:
 };
 
 // Pm4
-class Pm4 : public DeviceClass {
+class Pm4 : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ug_m3 = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1081,11 +1019,9 @@ private:
 };
 
 // Pm10
-class Pm10 : public DeviceClass {
+class Pm10 : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ug_m3 = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1103,11 +1039,9 @@ private:
 };
 
 // PowerFactor
-class PowerFactor : public DeviceClass {
+class PowerFactor : public SensorDeviceClass {
 public:
   enum Unit : UnitType { None = 1, Percent };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1127,11 +1061,9 @@ private:
 };
 
 // Power
-class Power : public DeviceClass {
+class Power : public SensorDeviceClass {
 public:
   enum Unit : UnitType { mW = 1, W, kW, MW, GW, TW };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1159,11 +1091,9 @@ private:
 };
 
 // Precipitation
-class Precipitation : public DeviceClass {
+class Precipitation : public SensorDeviceClass {
 public:
   enum Unit : UnitType { cm = 1, in, mm };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1185,11 +1115,9 @@ private:
 };
 
 // PrecipitationIntensity
-class PrecipitationIntensity : public DeviceClass {
+class PrecipitationIntensity : public SensorDeviceClass {
 public:
   enum Unit : UnitType { in_d = 1, in_h, mm_d, mm_h };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1213,11 +1141,9 @@ private:
 };
 
 // Pressure
-class Pressure : public DeviceClass {
+class Pressure : public SensorDeviceClass {
 public:
   enum Unit : UnitType { Pa = 1, kPa, hPa, bar, cbar, mbar, mmHg, inHg, psi, mPa, inH2O, atm };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1257,11 +1183,9 @@ private:
 };
 
 // Radon
-class Radon : public DeviceClass {
+class Radon : public SensorDeviceClass {
 public:
   enum Unit : UnitType { Bq_m3 = 1, pCi_L };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1281,11 +1205,9 @@ private:
 };
 
 // ReactiveEnergy
-class ReactiveEnergy : public DeviceClass {
+class ReactiveEnergy : public SensorDeviceClass {
 public:
   enum Unit : UnitType { varh = 1, kvarh };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1307,11 +1229,9 @@ private:
 };
 
 // ReactivePower
-class ReactivePower : public DeviceClass {
+class ReactivePower : public SensorDeviceClass {
 public:
   enum Unit : UnitType { var = 1, mvar, kvar };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1333,11 +1253,9 @@ private:
 };
 
 // SignalStrength
-class SignalStrength : public DeviceClass {
+class SignalStrength : public SensorDeviceClass {
 public:
   enum Unit : UnitType { dB = 1, dBm };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1357,11 +1275,9 @@ private:
 };
 
 // SoundPressure
-class SoundPressure : public DeviceClass {
+class SoundPressure : public SensorDeviceClass {
 public:
   enum Unit : UnitType { dB = 1, dBA };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1381,11 +1297,9 @@ private:
 };
 
 // Speed
-class Speed : public DeviceClass {
+class Speed : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ft_s = 1, in_d, in_h, in_s, km_h, kn, m_s, mph, mm_d, mm_s, Beaufort, m_min, mm_h };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1427,11 +1341,9 @@ private:
 };
 
 // SulphurDioxide
-class SulphurDioxide : public DeviceClass {
+class SulphurDioxide : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ug_m3 = 1, ppb };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1451,11 +1363,9 @@ private:
 };
 
 // Temperature
-class Temperature : public DeviceClass {
+class Temperature : public SensorDeviceClass {
 public:
   enum Unit : UnitType { C = 1, F, K };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1477,11 +1387,9 @@ private:
 };
 
 // TemperatureDelta
-class TemperatureDelta : public DeviceClass {
+class TemperatureDelta : public SensorDeviceClass {
 public:
   enum Unit : UnitType { C = 1, F, K };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1503,10 +1411,8 @@ private:
 };
 
 // Timestamp
-class Timestamp : public DeviceClass {
+class Timestamp : public SensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::Sensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
   std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
@@ -1518,10 +1424,8 @@ private:
 };
 
 // Uptime
-class Uptime : public DeviceClass {
+class Uptime : public SensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::Sensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
   std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
@@ -1533,11 +1437,9 @@ private:
 };
 
 // VolatileOrganicCompounds
-class VolatileOrganicCompounds : public DeviceClass {
+class VolatileOrganicCompounds : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ug_m3 = 1, mg_m3 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1557,11 +1459,9 @@ private:
 };
 
 // VolatileOrganicCompoundsParts
-class VolatileOrganicCompoundsParts : public DeviceClass {
+class VolatileOrganicCompoundsParts : public SensorDeviceClass {
 public:
   enum Unit : UnitType { ppm = 1, ppb };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1581,11 +1481,9 @@ private:
 };
 
 // Voltage
-class Voltage : public DeviceClass {
+class Voltage : public SensorDeviceClass {
 public:
   enum Unit : UnitType { V = 1, mV, uV, kV, MV };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1611,11 +1509,9 @@ private:
 };
 
 // Volume
-class Volume : public DeviceClass {
+class Volume : public SensorDeviceClass {
 public:
   enum Unit : UnitType { L = 1, mL, gal, fl_oz, m3, ft3, CCF, MCF };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1649,11 +1545,9 @@ private:
 };
 
 // VolumeFlowRate
-class VolumeFlowRate : public DeviceClass {
+class VolumeFlowRate : public SensorDeviceClass {
 public:
   enum Unit : UnitType { m3_h = 1, ft3_min, L_min, gal_min, mL_s, m3_min, m3_s, L_h, L_s, gal_h, gal_d };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1691,11 +1585,9 @@ private:
 };
 
 // VolumeStorage
-class VolumeStorage : public DeviceClass {
+class VolumeStorage : public SensorDeviceClass {
 public:
   enum Unit : UnitType { L = 1, mL, gal, fl_oz, m3, ft3, CCF, MCF };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1727,11 +1619,9 @@ private:
 };
 
 // Water
-class Water : public DeviceClass {
+class Water : public SensorDeviceClass {
 public:
   enum Unit : UnitType { L = 1, gal, m3, ft3, CCF, MCF };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1761,11 +1651,9 @@ private:
 };
 
 // Weight
-class Weight : public DeviceClass {
+class Weight : public SensorDeviceClass {
 public:
   enum Unit : UnitType { kg = 1, g, mg, ug, oz, lb, st };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1795,11 +1683,9 @@ private:
 };
 
 // WindDirection
-class WindDirection : public DeviceClass {
+class WindDirection : public SensorDeviceClass {
 public:
   enum Unit : UnitType { Degree = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1819,11 +1705,9 @@ private:
 };
 
 // WindSpeed
-class WindSpeed : public DeviceClass {
+class WindSpeed : public SensorDeviceClass {
 public:
   enum Unit : UnitType { Beaufort = 1, ft_s, km_h, kn, m_s, mph, in_s, m_min, mm_s };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
 
@@ -1862,20 +1746,16 @@ private:
  */
 namespace Undefined {
 
-class Empty : public DeviceClass {
+class Empty : public SensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::Sensor; }
-
   std::optional<std::string> deviceClass() const override { return std::nullopt; }
 
   std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 };
 
-class Brightness : public DeviceClass {
+class Brightness : public SensorDeviceClass {
 public:
   enum Unit : UnitType { Percent = 1 };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   std::optional<std::string> deviceClass() const override { return std::nullopt; } // No brightness device class exists.
 
@@ -1894,11 +1774,9 @@ public:
 /**
  * @brief Particles/Units/things per volume.
  */
-class UnitConcentration : public DeviceClass {
+class UnitConcentration : public SensorDeviceClass {
 public:
   enum Unit : UnitType { mL = 1, dL, L };
-
-  SensorType sensorType() const override { return SensorType::Sensor; }
 
   // No unit concentration device class exists.
   std::optional<std::string> deviceClass() const override { return std::nullopt; }
@@ -1919,10 +1797,8 @@ public:
   std::string objectId() const override { return "unit_concentration"; }
 };
 
-class Json : public DeviceClass {
+class Json : public SensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::Sensor; }
-
   std::optional<std::string> deviceClass() const override { return std::nullopt; }
 
   std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
@@ -1932,10 +1808,8 @@ public:
   std::string objectId() const override { return "json"; }
 };
 
-class String : public DeviceClass {
+class String : public SensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::Sensor; }
-
   std::optional<std::string> deviceClass() const override { return std::nullopt; }
 
   std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }

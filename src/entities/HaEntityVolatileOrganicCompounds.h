@@ -129,7 +129,7 @@ private:
   static HaEntitySensor makeSensor(HaBridge &ha_bridge, const std::string &name,
                                    const std::optional<std::string> &child_object_id,
                                    const Configuration &configuration) {
-    auto makeConfig = [&](const homeassistantentities::DeviceClass &dc, homeassistantentities::UnitType unit) {
+    auto makeConfig = [&](const homeassistantentities::SensorDeviceClass &dc, homeassistantentities::UnitType unit) {
       return HaEntitySensor::Configuration{
           .device_class = dc,
           .unit_of_measurement = unit,

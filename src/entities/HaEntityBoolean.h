@@ -5,7 +5,7 @@
 #define __HA_ENTITY_BOOLEAN_H__
 
 #include "AttributeVariants.h"
-#include "HaEntitySensor.h"
+#include "HaEntityBinarySensor.h"
 #include <HaBridge.h>
 #include <HaEntity.h>
 #include <cstdint>
@@ -16,7 +16,7 @@
  * @brief Represents a generic boolean MQTT Binary Sensor (`binary_sensor.mqtt` with no specific `device_class`).
  *
  * Publishes `"ON"` when `true` and `"OFF"` when `false`, with optional JSON attributes. For typed binary sensors, see
- * `HaEntityDoor`, `HaEntityMotion`, `HaEntitySound`, or `HaEntitySensor` with `BinarySensor::*`.
+ * `HaEntityDoor`, `HaEntityMotion`, `HaEntitySound`, or `HaEntityBinarySensor` with `BinarySensor::*`.
  * See https://www.home-assistant.io/integrations/binary_sensor.mqtt/
  *
  * @par Example
@@ -97,23 +97,22 @@ public:
    */
   HaEntityBoolean(HaBridge &ha_bridge, std::string name, std::optional<std::string> child_object_id = std::nullopt,
                   Configuration configuration = _default)
-      : _ha_entity_sensor(ha_bridge, name, child_object_id,
-                          HaEntitySensor::Configuration{
-                              .device_class = homeassistantentities::BinarySensor::Undefined::Boolean{},
-                              .state_class = std::nullopt,
-                              .with_attributes = configuration.with_attributes,
-                              .icon = configuration.icon,
-                              .force_update = configuration.force_update,
-                              .entity_category = configuration.entity_category,
-                              .expire_after = configuration.expire_after,
-                              .off_delay = configuration.off_delay,
-                              .enabled_by_default = configuration.enabled_by_default,
-                          }) {}
+      : _ha_entity_binary_sensor(ha_bridge, name, child_object_id,
+                                 HaEntityBinarySensor::Configuration{
+                                     .device_class = homeassistantentities::BinarySensor::Undefined::Boolean{},
+                                     .with_attributes = configuration.with_attributes,
+                                     .icon = configuration.icon,
+                                     .force_update = configuration.force_update,
+                                     .entity_category = configuration.entity_category,
+                                     .expire_after = configuration.expire_after,
+                                     .off_delay = configuration.off_delay,
+                                     .enabled_by_default = configuration.enabled_by_default,
+                                 }) {}
 
 public:
-  void publishConfiguration() override { _ha_entity_sensor.publishConfiguration(); }
-  void unpublishConfiguration() override { _ha_entity_sensor.unpublishConfiguration(); }
-  void republishState() override { _ha_entity_sensor.republishState(); }
+  void publishConfiguration() override { _ha_entity_binary_sensor.publishConfiguration(); }
+  void unpublishConfiguration() override { _ha_entity_binary_sensor.unpublishConfiguration(); }
+  void republishState() override { _ha_entity_binary_sensor.republishState(); }
 
   /**
    * @brief Publish the boolean state regardless of whether the value has changed. Also see `update()`.
@@ -123,7 +122,7 @@ public:
    * `true`).
    */
   void publish(bool value, const Attributes::Map &attributes = {}) {
-    _ha_entity_sensor.publish(value ? "ON" : "OFF", attributes);
+    _ha_entity_binary_sensor.publish(value, attributes);
   }
 
   /**
@@ -134,7 +133,7 @@ public:
    * `true`).
    */
   void update(bool value, const Attributes::Map &attributes = {}) {
-    _ha_entity_sensor.update(value ? "ON" : "OFF", attributes);
+    _ha_entity_binary_sensor.update(value, attributes);
   }
 
   /**
@@ -143,7 +142,7 @@ public:
    *
    * @param attributes Attributes map to publish.
    */
-  void publishAttributes(const Attributes::Map &attributes) { _ha_entity_sensor.publishAttributes(attributes); }
+  void publishAttributes(const Attributes::Map &attributes) { _ha_entity_binary_sensor.publishAttributes(attributes); }
 
   /**
    * @brief Publish JSON attributes only if they have changed (`Configuration::with_attributes` must be `true`). Also
@@ -151,15 +150,15 @@ public:
    *
    * @param attributes Attributes map to publish.
    */
-  void updateAttributes(const Attributes::Map &attributes) { _ha_entity_sensor.updateAttributes(attributes); }
+  void updateAttributes(const Attributes::Map &attributes) { _ha_entity_binary_sensor.updateAttributes(attributes); }
 
 protected:
   bool buildComponentConfiguration(ComponentConfig &out) override {
-    return buildChildComponentConfiguration(_ha_entity_sensor, out);
+    return buildChildComponentConfiguration(_ha_entity_binary_sensor, out);
   }
 
 private:
-  HaEntitySensor _ha_entity_sensor;
+  HaEntityBinarySensor _ha_entity_binary_sensor;
 };
 
 #endif // __HA_ENTITY_BOOLEAN_H__

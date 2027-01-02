@@ -14,13 +14,12 @@
 #include <vector>
 
 /**
- * @brief Generic composable MQTT sensor or binary sensor (`sensor.mqtt` / `binary_sensor.mqtt`).
+ * @brief Generic composable MQTT sensor (`sensor.mqtt`).
  *
- * Prefer using one of the dedicated typed wrappers (such as `HaEntityTemperature`, `HaEntityVoltage`, `HaEntityDoor`,
- * etc.) when available, or instantiate `HaEntitySensor` directly with any `Sensor::*` or `BinarySensor::*` device
- * class from `HaDeviceClasses.h`.
- * See https://www.home-assistant.io/integrations/sensor.mqtt/ and
- * https://www.home-assistant.io/integrations/binary_sensor.mqtt/.
+ * Prefer using one of the dedicated typed wrappers (such as `HaEntityTemperature`, `HaEntityVoltage`, etc.) when
+ * available, or instantiate `HaEntitySensor` directly with any `Sensor::*` device class from `HaDeviceClasses.h`. For
+ * on/off values with a `BinarySensor::*` device class, see `HaEntityBinarySensor`.
+ * See https://www.home-assistant.io/integrations/sensor.mqtt/
  *
  * @par Example
  * @code
@@ -39,9 +38,9 @@ class HaEntitySensor : public HaEntity {
 public:
   struct Configuration {
     /**
-     * @brief The device class to use (one of the `Sensor::*` or `BinarySensor::*` classes in `HaDeviceClasses.h`).
+     * @brief The device class to use (one of the `Sensor::*` classes in `HaDeviceClasses.h`).
      */
-    const homeassistantentities::DeviceClass &device_class;
+    const homeassistantentities::SensorDeviceClass &device_class;
 
     /**
      * @brief The unit of measurement reported by the sensor. Should be a unit provided by `device_class`, or
@@ -51,7 +50,7 @@ public:
 
     /**
      * @brief The state class to use for this sensor (e.g. `"measurement"`, `"total"`, `"total_increasing"`, or
-     * `std::nullopt` to omit). Ignored for binary sensors.
+     * `std::nullopt` to omit).
      * See https://developers.home-assistant.io/docs/core/entity/sensor/#available-state-classes
      */
     std::optional<std::string> state_class = "measurement";
@@ -98,14 +97,7 @@ public:
     std::optional<uint32_t> expire_after = std::nullopt;
 
     /**
-     * @brief For binary sensors only: number of seconds after turning on before Home Assistant automatically resets the
-     * binary sensor state back to off (useful for PIR motion sensors that only send `"ON"` events).
-     */
-    std::optional<uint32_t> off_delay = std::nullopt;
-
-    /**
      * @brief Number of decimals to use in the Home Assistant frontend when displaying numeric values.
-     * Only supported for `sensor` entities (not `binary_sensor`).
      */
     std::optional<uint8_t> suggested_display_precision = std::nullopt;
 
@@ -125,9 +117,9 @@ public:
    * `"Bathroom Voltage"`). Can be empty if a device is set and this is the main (or only) entity of the device. See
    * https://developers.home-assistant.io/docs/core/entity/#entity-naming for details.
    * @param child_object_id Optional machine-readable child identifier (`[a-zA-Z0-9_-]`) to distinguish multiple sensors
-   * of the same type on the same node. For example, for node `"door"` and `BinarySensor::Door` (`"door"`), the default
-   * discovery topic is `"homeassistant/binary_sensor/door/door/config"`; setting `child_object_id` to `"upper"` yields
-   * `"homeassistant/binary_sensor/door/door_upper/config"` and state topic `"door/binary_sensor/door/upper/state"`.
+   * of the same type on the same node. For example, for node `"bathroom"` and `Sensor::Voltage` (`"voltage"`), the
+   * default discovery topic is `"homeassistant/sensor/bathroom/voltage/config"`; setting `child_object_id` to `"fan"`
+   * yields `"homeassistant/sensor/bathroom/voltage_fan/config"` and state topic `"bathroom/sensor/voltage/fan/state"`.
    * Pass `std::nullopt` or `""` when not needed.
    * @param configuration Configuration for this sensor.
    */
@@ -162,7 +154,7 @@ public:
   /**
    * @brief Publish a string sensor value regardless of whether the value has changed. Also see `update()`.
    *
-   * @param value String payload (e.g. `"ON"`/`"OFF"` for binary sensors, ISO 8601 timestamp, enum option, or text).
+   * @param value String payload (e.g. ISO 8601 timestamp, enum option, or text).
    * @param attributes Optional JSON attributes to publish with the value (`Configuration::with_attributes` must be
    * `true`).
    */
@@ -171,7 +163,7 @@ public:
   /**
    * @brief Publish a string sensor value only if the value (or attributes) has changed. Also see `publish()`.
    *
-   * @param value String payload (e.g. `"ON"`/`"OFF"` for binary sensors, ISO 8601 timestamp, enum option, or text).
+   * @param value String payload (e.g. ISO 8601 timestamp, enum option, or text).
    * @param attributes Optional JSON attributes to publish with the value (`Configuration::with_attributes` must be
    * `true`).
    */
@@ -200,7 +192,6 @@ private:
   std::string _name;
   HaBridge &_ha_bridge;
   std::string _object_id;
-  std::string _component;
   std::string _child_object_id;
   std::optional<std::string> _device_class;
   std::optional<std::string> _unit_of_measurement;
@@ -208,7 +199,6 @@ private:
   std::optional<std::string> _icon;
   std::optional<std::string> _entity_category;
   std::optional<uint32_t> _expire_after;
-  std::optional<uint32_t> _off_delay;
   std::optional<uint8_t> _suggested_display_precision;
   std::optional<bool> _enabled_by_default;
   std::vector<std::string> _options;

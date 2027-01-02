@@ -5,7 +5,7 @@
 #define __HA_ENTITY_MOTION_H__
 
 #include "HaDeviceClasses.h"
-#include "HaEntitySensor.h"
+#include "HaEntityBinarySensor.h"
 #include <HaBridge.h>
 #include <HaEntity.h>
 #include <cstdint>
@@ -86,44 +86,43 @@ public:
    */
   HaEntityMotion(HaBridge &ha_bridge, std::string name, std::optional<std::string> child_object_id = std::nullopt,
                  Configuration configuration = _default)
-      : _ha_entity_sensor(ha_bridge, name, child_object_id,
-                          HaEntitySensor::Configuration{
-                              .device_class = homeassistantentities::BinarySensor::Motion{},
-                              .state_class = std::nullopt,
-                              .icon = configuration.icon,
-                              .force_update = configuration.force_update,
-                              .entity_category = configuration.entity_category,
-                              .expire_after = configuration.expire_after,
-                              .off_delay = configuration.off_delay,
-                              .enabled_by_default = configuration.enabled_by_default,
-                          }) {}
+      : _ha_entity_binary_sensor(ha_bridge, name, child_object_id,
+                                 HaEntityBinarySensor::Configuration{
+                                     .device_class = homeassistantentities::BinarySensor::Motion{},
+                                     .icon = configuration.icon,
+                                     .force_update = configuration.force_update,
+                                     .entity_category = configuration.entity_category,
+                                     .expire_after = configuration.expire_after,
+                                     .off_delay = configuration.off_delay,
+                                     .enabled_by_default = configuration.enabled_by_default,
+                                 }) {}
 
 public:
-  void publishConfiguration() override { _ha_entity_sensor.publishConfiguration(); }
-  void unpublishConfiguration() override { _ha_entity_sensor.unpublishConfiguration(); }
-  void republishState() override { _ha_entity_sensor.republishState(); }
+  void publishConfiguration() override { _ha_entity_binary_sensor.publishConfiguration(); }
+  void unpublishConfiguration() override { _ha_entity_binary_sensor.unpublishConfiguration(); }
+  void republishState() override { _ha_entity_binary_sensor.republishState(); }
 
   /**
    * @brief Publish the motion state regardless of whether the value has changed. Also see `update()`.
    *
    * @param detected `true` if motion is detected (`"ON"`), `false` if clear (`"OFF"`).
    */
-  void publish(bool detected) { _ha_entity_sensor.publish(detected ? "ON" : "OFF"); }
+  void publish(bool detected) { _ha_entity_binary_sensor.publish(detected); }
 
   /**
    * @brief Publish the motion state only if the value has changed. Also see `publish()`.
    *
    * @param detected `true` if motion is detected (`"ON"`), `false` if clear (`"OFF"`).
    */
-  void update(bool detected) { _ha_entity_sensor.update(detected ? "ON" : "OFF"); }
+  void update(bool detected) { _ha_entity_binary_sensor.update(detected); }
 
 protected:
   bool buildComponentConfiguration(ComponentConfig &out) override {
-    return buildChildComponentConfiguration(_ha_entity_sensor, out);
+    return buildChildComponentConfiguration(_ha_entity_binary_sensor, out);
   }
 
 private:
-  HaEntitySensor _ha_entity_sensor;
+  HaEntityBinarySensor _ha_entity_binary_sensor;
 };
 
 #endif // __HA_ENTITY_MOTION_H__
