@@ -16,7 +16,7 @@ Home Assistant has a well-defined way of defining sensors and actuators using MQ
 ### Currently supported sensors*
 - [Atmospheric Pressure](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityAtmosphericPressure.h) (cbar, bar, hPa, mmHg, inHg, kPa, mbar, Pa, psi, mPa, inH₂O, atm)
 - [Battery](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityBattery.h) (%, optional JSON attributes such as battery type)
-- Binary sensor (generic composable binary sensor via [HaEntitySensor.h](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntitySensor.h), with any supported [device class](https://www.home-assistant.io/integrations/binary_sensor/#device-class) from [HaDeviceClasses.h](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaDeviceClasses.h))
+- [Binary Sensor](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityBinarySensor.h) (generic composable binary sensor with optional JSON attributes and any supported [device class](https://www.home-assistant.io/integrations/binary_sensor/#device-class) from [HaDeviceClasses.h](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaDeviceClasses.h))
 - [Boolean](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityBoolean.h) (generic on/off binary sensor)
 - [Brightness](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityBrightness.h) (%)
 - [Carbon Dioxide](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityCarbonDioxide.h) (ppm)
@@ -75,7 +75,7 @@ Home Assistant has a well-defined way of defining sensors and actuators using MQ
 - [Valve](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityValve.h) (open/opening, close/closing, optional stop/stopped, discrete or numeric position control; device classes `water`, `gas`)
 - [Water Heater](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/entities/HaEntityWaterHeater.h) (target water temperature, measured water temperature, operation modes, away mode)
 
-*_If you can't find a sensor/actuator you need, either use the generic composable `HaEntitySensor` / `HaEntityActuator`, create a pull request to add one, or raise an issue on GitHub and we'll add it to this library._
+*_If you can't find a sensor/actuator you need, either use the generic composable `HaEntitySensor` / `HaEntityBinarySensor` / `HaEntityActuator`, create a pull request to add one, or raise an issue on GitHub and we'll add it to this library._
 
 ### Device Topologies & Home Assistant MQTT Discovery
 In addition to standard single-component discovery (`entity.publishConfiguration()`), [HaBridge.h](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/HaBridge.h) and [HaDeviceInformation.h](https://github.com/Johboh/HomeAssistantEntities/blob/main/src/HaDeviceInformation.h) support the full [Home Assistant MQTT Discovery specification](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery):

@@ -6,6 +6,7 @@
 #include <HaDeviceInformation.h>
 #include <MQTTRemote.h>
 #include <entities/HaDeviceClasses.h>
+#include <entities/HaEntityBinarySensor.h>
 #include <entities/HaEntitySensor.h>
 #include <entities/HaEntityTemperature.h>
 #include <esp_log.h>
@@ -52,12 +53,12 @@ HaBridge garden_sensor_bridge(_mqtt_remote, "garden_sensor", _remote_sensor_doc)
 
 HaEntityTemperature _garden_temperature(garden_sensor_bridge, "Temperature");
 homeassistantentities::BinarySensor::Motion _motion_class;
-HaEntitySensor _garden_pir(garden_sensor_bridge, "Motion", std::nullopt,
-                           {
-                               .device_class = _motion_class,
-                               .expire_after = 300,
-                               .off_delay = 15,
-                           });
+HaEntityBinarySensor _garden_pir(garden_sensor_bridge, "Motion", std::nullopt,
+                                 {
+                                     .device_class = _motion_class,
+                                     .expire_after = 300,
+                                     .off_delay = 15,
+                                 });
 homeassistantentities::Sensor::Monetary _monetary_class;
 HaEntitySensor _energy_cost(garden_sensor_bridge, "Daily Cost", "cost",
                             {
@@ -69,7 +70,7 @@ HaEntityTemperature _deprecated_sensor(garden_sensor_bridge, "Legacy Probe", "le
 void haStateTask(void *pvParameters) {
   while (1) {
     _garden_temperature.update(18.4);
-    _garden_pir.publish("ON");
+    _garden_pir.publish(true);
     _energy_cost.update(1.42);
     vTaskDelay(10000 / portTICK_PERIOD_MS);
   }

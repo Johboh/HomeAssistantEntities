@@ -56,6 +56,15 @@ public:
 };
 
 /**
+ * @brief Base class for binary sensor device classes (`BinarySensor::*`), which are on/off and have no unit.
+ */
+class BinarySensorDeviceClass : public DeviceClass {
+public:
+  SensorType sensorType() const override { return SensorType::BinarySensor; }
+  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
+};
+
+/**
  * @brief Device classes and their units from https://www.home-assistant.io/integrations/sensor/#device-class
  */
 namespace Sensor {
@@ -1948,13 +1957,9 @@ namespace BinarySensor {
 /**
  * @brief on means low, off means normal
  */
-class Battery : public DeviceClass {
+class Battery : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "battery";
@@ -1963,13 +1968,9 @@ private:
 /**
  * @brief on means charging, off means not charging
  */
-class BatteryCharging : public DeviceClass {
+class BatteryCharging : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "battery_charging";
@@ -1978,13 +1979,9 @@ private:
 /**
  * @brief on means carbon monoxide detected, off means clear
  */
-class CarbonMonoxide : public DeviceClass {
+class CarbonMonoxide : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "carbon_monoxide";
@@ -1993,13 +1990,9 @@ private:
 /**
  * @brief on means cold, off means normal
  */
-class Cold : public DeviceClass {
+class Cold : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "cold";
@@ -2008,13 +2001,9 @@ private:
 /**
  * @brief on means connected, off means disconnected
  */
-class Connectivity : public DeviceClass {
+class Connectivity : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "connectivity";
@@ -2023,13 +2012,9 @@ private:
 /**
  * @brief on means open, off means closed
  */
-class Door : public DeviceClass {
+class Door : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "door";
@@ -2038,13 +2023,9 @@ private:
 /**
  * @brief on means open, off means closed
  */
-class GarageDoor : public DeviceClass {
+class GarageDoor : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "garage_door";
@@ -2053,13 +2034,9 @@ private:
 /**
  * @brief on means gas detected, off means clear
  */
-class Gas : public DeviceClass {
+class Gas : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "gas";
@@ -2068,13 +2045,9 @@ private:
 /**
  * @brief on means glass break detected, off means clear
  */
-class GlassBreak : public DeviceClass {
+class GlassBreak : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "glass_break";
@@ -2083,13 +2056,9 @@ private:
 /**
  * @brief on means hot, off means normal
  */
-class Heat : public DeviceClass {
+class Heat : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "heat";
@@ -2098,13 +2067,9 @@ private:
 /**
  * @brief on means light detected, off means no light
  */
-class Light : public DeviceClass {
+class Light : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "light";
@@ -2113,13 +2078,9 @@ private:
 /**
  * @brief on means open (unlocked), off means closed (locked)
  */
-class Lock : public DeviceClass {
+class Lock : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "lock";
@@ -2128,13 +2089,9 @@ private:
 /**
  * @brief on means moisture detected (wet), off means no moisture (dry)
  */
-class Moisture : public DeviceClass {
+class Moisture : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "moisture";
@@ -2143,13 +2100,9 @@ private:
 /**
  * @brief on means motion detected, off means clear
  */
-class Motion : public DeviceClass {
+class Motion : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "motion";
@@ -2158,13 +2111,9 @@ private:
 /**
  * @brief on means moving, off means stopped
  */
-class Moving : public DeviceClass {
+class Moving : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "moving";
@@ -2173,13 +2122,9 @@ private:
 /**
  * @brief on means occupied (detected), off means clear
  */
-class Occupancy : public DeviceClass {
+class Occupancy : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "occupancy";
@@ -2188,13 +2133,9 @@ private:
 /**
  * @brief on means open, off means closed
  */
-class Opening : public DeviceClass {
+class Opening : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "opening";
@@ -2203,13 +2144,9 @@ private:
 /**
  * @brief on means device is plugged in, off means device is unplugged
  */
-class Plug : public DeviceClass {
+class Plug : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "plug";
@@ -2218,13 +2155,9 @@ private:
 /**
  * @brief on means power detected, off means no power
  */
-class Power : public DeviceClass {
+class Power : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "power";
@@ -2233,13 +2166,9 @@ private:
 /**
  * @brief on means home, off means away
  */
-class Presence : public DeviceClass {
+class Presence : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "presence";
@@ -2248,13 +2177,9 @@ private:
 /**
  * @brief on means problem detected, off means OK
  */
-class Problem : public DeviceClass {
+class Problem : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "problem";
@@ -2263,13 +2188,9 @@ private:
 /**
  * @brief on means running, off means not running
  */
-class Running : public DeviceClass {
+class Running : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "running";
@@ -2278,13 +2199,9 @@ private:
 /**
  * @brief on means unsafe, off means safe
  */
-class Safety : public DeviceClass {
+class Safety : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "safety";
@@ -2293,13 +2210,9 @@ private:
 /**
  * @brief on means smoke detected, off means clear
  */
-class Smoke : public DeviceClass {
+class Smoke : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "smoke";
@@ -2308,13 +2221,9 @@ private:
 /**
  * @brief on means sound detected, off means clear
  */
-class Sound : public DeviceClass {
+class Sound : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "sound";
@@ -2323,13 +2232,9 @@ private:
 /**
  * @brief on means tampering detected, off means clear
  */
-class Tamper : public DeviceClass {
+class Tamper : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "tamper";
@@ -2338,13 +2243,9 @@ private:
 /**
  * @brief on means update available, off means up-to-date
  */
-class Update : public DeviceClass {
+class Update : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "update";
@@ -2353,13 +2254,9 @@ private:
 /**
  * @brief on means vibration detected, off means clear
  */
-class Vibration : public DeviceClass {
+class Vibration : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "vibration";
@@ -2368,13 +2265,9 @@ private:
 /**
  * @brief on means open, off means closed
  */
-class Window : public DeviceClass {
+class Window : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return DEVICE_CLASS; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
 private:
   static constexpr const char *DEVICE_CLASS = "window";
@@ -2386,22 +2279,14 @@ private:
  */
 namespace Undefined {
 
-class Empty : public DeviceClass {
+class Empty : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return std::nullopt; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 };
 
-class Boolean : public DeviceClass {
+class Boolean : public BinarySensorDeviceClass {
 public:
-  SensorType sensorType() const override { return SensorType::BinarySensor; }
-
   std::optional<std::string> deviceClass() const override { return std::nullopt; }
-
-  std::optional<std::string> unitOfMeasurement(UnitType) const override { return std::nullopt; }
 
   std::string objectId() const override { return "boolean"; }
 };

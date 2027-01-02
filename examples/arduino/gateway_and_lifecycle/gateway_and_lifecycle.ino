@@ -10,6 +10,7 @@
 #include <IJson.h>
 #include <MQTTRemote.h>
 #include <entities/HaDeviceClasses.h>
+#include <entities/HaEntityBinarySensor.h>
 #include <entities/HaEntitySensor.h>
 #include <entities/HaEntityTemperature.h>
 #include <functional>
@@ -63,12 +64,12 @@ HaBridge garden_sensor_bridge(_mqtt_remote, "garden_sensor", _remote_sensor_doc)
 
 HaEntityTemperature _garden_temperature(garden_sensor_bridge, "Temperature");
 homeassistantentities::BinarySensor::Motion _motion_class;
-HaEntitySensor _garden_pir(garden_sensor_bridge, "Motion", std::nullopt,
-                           {
-                               .device_class = _motion_class,
-                               .expire_after = 300,
-                               .off_delay = 15, // Automatically resets to OFF after 15 seconds in Home Assistant
-                           });
+HaEntityBinarySensor _garden_pir(garden_sensor_bridge, "Motion", std::nullopt,
+                                 {
+                                     .device_class = _motion_class,
+                                     .expire_after = 300,
+                                     .off_delay = 15, // Automatically resets to OFF after 15 seconds in Home Assistant
+                                 });
 // Legacy diagnostic sensor that we will remove with unpublishConfiguration().
 HaEntityTemperature _deprecated_sensor(garden_sensor_bridge, "Legacy Probe", "legacy");
 
@@ -148,7 +149,7 @@ void loop() {
   auto now = millis();
   if (now - _last_publish_ms > 10000) {
     _garden_temperature.update(18.4);
-    _garden_pir.publish("ON");
+    _garden_pir.publish(true);
     _last_publish_ms = now;
   }
 }
